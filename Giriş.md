@@ -20,7 +20,12 @@ mesafe1 = USS1.distance(Trigger1,Echo1,m1);
 satırı ile birden çok ölçümün ortalamasını elde etmiş olacağız. 
 Evet ne dedik ? Ultrasonic Sensör kullanacağız dedik , Trigger ve Echo pinleri kullanacağız bir de kaç ölçüm yapıp ortalamasını alacağımızı parametre olarak ileteceğiz dedik. Ayrıca ölçüm yaptıktan sonra fonksiyonumuz mesafeyi cm olarak hesaplayacak ve bir değişkende kayıt edecek şekilde geri verecek. 
 Öyleyse kullanacağımız fonksiyon void() tipi değil int/fload/double gibi değişken tipi olacak. 
-Bunların hepsini kütüphane dosyamızın içine yazıyoruz. Ama fonksiyon eklemiyoruz. dosya bir .h dosyası yani Header dosyası. Buraya sadece fonksiyonumuzun kabuğunu ekliyoruz. 
+Bunların hepsini kütüphane dosyamızın içine yazıyoruz. Ama fonksiyon eklemiyoruz. dosya bir .h dosyası yani Header dosyası. Buraya sadece oluşturacağımız Object'in kabuğunu ekliyoruz. 
 ![](https://github.com/Seelenkind/myLibrary/blob/main/resimler/myLibrary%20h.jpg)
 
-
+Kabuğu oluşturduktan sonra myLibrary.cpp dosyamıza geçiyoruz ve Burada ilk Objectimizi ekliyoruz. Fotoğrafta gördüğünüz üzere burada detayına girmeyeceğim birsürü satır ekliyoruz. Sizin bu şemayı kullanırken dikkat etmeniz gereken şeyler şunlar: 
+Örnek kodda HCSR04::HCSR04 yazan yerde siz istediğiniz ismi kullanabilirsiniz. Daha sonra .ino dosyamızda kendi kodumuzu yazarken bu ismi kullanarak Object'imizin yeni bir instance'isini oluşturacağız. Peşi sıra parantez içerisinde kullanacağımız parametreleri ekleyeceğiz. Parametre kullanılmayacaksa parantez içi boş kalabilir. 
+sonra parametre olarak ilettiğimiz değişken isimlerini tanımlayacağız. Eğer Arduino pinlerini Analog girişi kullanacaksak hepsini Setup() içinde nasıl tanımlıyorsak burada tanımlayacağız. 
+Sonra oluşturduğumuz bu Object için yeni bir foknsiyon ekleyeceğiz. Tekrarlayalım, bu fonksiyon işlem yapıp bize bir veri geri dönüşümünde bulunacağı için void() olarak değil bir değişken olarak tanımlanmıştır int HCSR04::distance(m);
+Burada m , kaç ölçüm yapılıp ortalaması alıncaksa iletilen parametredir. 
+sonra normal olarak kodumuzu ekliyoruz ve en sonunda diyoruz ki elde ettiğin veri ile çağrıldığın yere geri dön (return)
