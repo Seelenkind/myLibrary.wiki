@@ -29,3 +29,5 @@ sonra parametre olarak ilettiğimiz değişken isimlerini tanımlayacağız. Eğ
 Sonra oluşturduğumuz bu Object için yeni bir foknsiyon ekleyeceğiz. Tekrarlayalım, bu fonksiyon işlem yapıp bize bir veri geri dönüşümünde bulunacağı için void() olarak değil bir değişken olarak tanımlanmıştır int HCSR04::distance(m);
 Burada m , kaç ölçüm yapılıp ortalaması alıncaksa iletilen parametredir. 
 sonra normal olarak kodumuzu ekliyoruz ve en sonunda diyoruz ki elde ettiğin veri ile çağrıldığın yere geri dön (return)
+
+![](https://github.com/Seelenkind/myLibrary/blob/main/resimler/myLibrary%20cpp.jpg)
