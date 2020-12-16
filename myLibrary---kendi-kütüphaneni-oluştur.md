@@ -74,6 +74,9 @@ Peki kütüphanede sadece bir tane Class / Object mi olabilir ?
 Siz .h ve .cpp dosyalarındaki şemayı yukarıdan aşağıya kopyeleyip farklı bir proje için kullnacağınız bir Class / Object ekleyebilirsiniz.
 Eklediğiniz Object'e birden çok fonksiyon / metod ekleyip xxx.yyy(parametre) olarak çağırabilirsiniz. Hepsini oluşturduğunuz myLibrary.h yada farklı bir isimle oluşturduğnuz kütüphaneye ekleyerek. 
 
+örnek kod ve kütüphane kod kısmında 
+[myLibrary](https://github.com/Seelenkind/myLibrary)
+
 
 
 
