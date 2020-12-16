@@ -31,3 +31,49 @@ Burada m , kaç ölçüm yapılıp ortalaması alıncaksa iletilen parametredir.
 sonra normal olarak kodumuzu ekliyoruz ve en sonunda diyoruz ki elde ettiğin veri ile çağrıldığın yere geri dön (return)
 
 ![](https://github.com/Seelenkind/myLibrary/blob/main/resimler/myLibrary%20cpp.jpg)
+
+.h ve .cpp dosyalarımı şu anda .ino dosyası ile aynı yerde olduklarından #include yaparken çift tırnak kullanıyoruz. "myLibrary.h"
+Bu iki dosyayı daha sonra kütüphaneler dosyasına aktardığımızda #include <myLibrary.h> olarak eklemeliyiz. 
+
+
+Kütüphanemizde ilk Object'imizi HCSR04 ve onun fonksiyonu olan Metodumuzu distance() oluşturduk. Peki bunu .ino dosyamızda normal kodumuzu kullanırken nasıl kullnacağız ? 
+Yapmak istediğimiz şu : HCSR04 sensörü ile m kez mesafe ölçüp ortalamasını bir değişkende saklayıp serial monitörde göstermek. 
+
+Normal kodumuzu yazıyoruz , hangi pinleri kullanmak istiyorsak tanımlıyoruz, kullanacağımız değişkenleri de tanımlıyoruz. 
+burada değişmeyecek Trigger ve Echo pinlerini tanımlamasak ta olur. Direkt parametre olarak rakam olarak iletsek te olur ama kodun okunaklı olması için #define ile tanımlamakta hiç bir sakınca yoktur. 
+Bu giriş işlemlerini yaptıktan sonra oluşturduğumuz kütüphanemizin en güzel tarafına geliyoruz. 
+Eğer Projemizde sadece 1 tane HCSR04 varsa kodumuzu 1 kez yazıp mesafeyi okutacaktık. Peki Kendi başına hareket eden bir araba için 4 adet sensör kullansaydık ? Aynı kodu 4 kez copy paste edecektik yada bir fonksiyona kayıt edip çeşitli değişkenlerle çağırma falan derken kod yine yılan kuyruğu gibi uzayacaktı. 
+Oysa şimdi HCSR04 ile (bu ismi kendimiz belirleyebileceğimizi belirtmiştik) Object'imizin yeni bir instance'isini oluşturuyoruz. 
+Yani copy paste yapmadan copy paste yapıyoruz (kütüphaneye link veriyoruz) 
+HCSR04 USS1(Trigger1,Echo1,m1); yerine
+HCSR04 USS1(2,3,25), yazsakta olurdu ,
+bir sensör kodumuzun bir instance'sini oluşturduktan sonra 
+void loop() kısmında bu Object'in Metoduna yani fonksiyonuna bir çağrı yapıyoruz.
+USS1.distance(m1); 
+önüne eklediğimiz distance = ile bu fonksiyonun hesaplanmış sonucunu distance değişkeninde saklıyoruz. Siz burada mesafe = USS1.distance(45) gibi farklı şekilde de kullanabilirsiniz. 
+
+![](https://github.com/Seelenkind/myLibrary/blob/main/resimler/myLibrary%20ino.jpg)
+
+USS1 isim olarak hoşunuza gitmedi mi ? 
+HCSR04 Ultrasonic1(2,3,10) gibi bir şekilde farklı bir isim verip 
+void loop() kısmında mesafe = Ultrasonic.distance(33); olark ta değiştirebilirsiniz 
+Peki 4 adet sensörümüz var. Nasıl yapacağız ? Pin sayısı yeterli ise 
+HCSR04 USS1(2,3,15); 
+HCSR04 USS2(4,5,22); 
+HCSR04 USS3(6,7,33); 
+HCSR04 USS4(8,9,12); 
+yazarak 4 adet Object oluşturacağız ve bunların fonksiyonuna(metoduna) 
+on = USS1.distance(15);
+arka = USS2.distance(22);
+sol = USS3.distance(33);
+sag = USS4.distance(12);
+
+ile ulaşacağız. 
+
+Peki kütüphanede sadece bir tane Class / Object mi olabilir ? 
+Siz .h ve .cpp dosyalarındaki şemayı yukarıdan aşağıya kopyeleyip farklı bir proje için kullnacağınız bir Class / Object ekleyebilirsiniz.
+Eklediğiniz Object'e birden çok fonksiyon / metod ekleyip xxx.yyy(parametre) olarak çağırabilirsiniz. Hepsini oluşturduğunuz myLibrary.h yada farklı bir isimle oluşturduğnuz kütüphaneye ekleyerek. 
+
+
+
+
