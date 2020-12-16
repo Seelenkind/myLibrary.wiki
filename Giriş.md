@@ -10,3 +10,17 @@ Kütüphaneyi oluşturmak için normal kod yazdığımız .ino ile biten dosya y
 ![](https://github.com/Seelenkind/myLibrary/blob/main/resimler/create%20myLibrary-1.jpg) 
 
 ![](https://github.com/Seelenkind/myLibrary/blob/main/resimler/create%20myLibrary-2.jpg)
+
+.ino dosyası her ne kadar kütüphane oluşturmak için gerekli olmasa da anında denemk için biz bu 3 dosyayı kullanacağız. 
+Kütüphanemize ilk önce bir isim beğenelim. Ben myLibrary die adlandırdım. Siz hangi ismi tercih ediyorsanız onu kullanabilirsiniz. Örneğin oluşturduğunuz kütüphanenizde sadece motor sürücü fonksiyonlar olacaksa motor.h ve motor.cpp diyebilirsiniz. 
+Kütüphanenizi oluştururken Object üzeri instance oluşturacak şekilde yola devam ederseniz kütüphanelerin bir güzel yönünü daha kullanmış olacaksınız. Ben oluşturacağım kütüphanede bu örneği göstereceğim. Bunun için .cpp dosyasına ihtiyaç duyduk. 
+Oluşturduğumuz kütüphanede ilk olarak bir HCSR04 Ultrasonic sensör ile mesafe ölçme yöntemini geliştireceğiz. 
+Normalde bu sensör ile mesafe ölçmek için öyle ahım şahım bir koda ihtiyaç yok. Ama biz kodu biraz geliştirip sadece bir ölçüm yaptırmayıp çoklu ölçümlerin ortalamasını alacak şekilde tasarlıyacağız. Ve void loop() içerisinde sadece 
+mesafe1 = USS1.distance(Trigger1,Echo1,m1); 
+satırı ile birden çok ölçümün ortalamasını elde etmiş olacağız. 
+Evet ne dedik ? Ultrasonic Sensör kullanacağız dedik , Trigger ve Echo pinleri kullanacağız bir de kaç ölçüm yapıp ortalamasını alacağımızı parametre olarak ileteceğiz dedik. Ayrıca ölçüm yaptıktan sonra fonksiyonumuz mesafeyi cm olarak hesaplayacak ve bir değişkende kayıt edecek şekilde geri verecek. 
+Öyleyse kullanacağımız fonksiyon void() tipi değil int/fload/double gibi değişken tipi olacak. 
+Bunların hepsini kütüphane dosyamızın içine yazıyoruz. Ama fonksiyon eklemiyoruz. dosya bir .h dosyası yani Header dosyası. Buraya sadece fonksiyonumuzun kabuğunu ekliyoruz. 
+![](https://github.com/Seelenkind/myLibrary/blob/main/resimler/myLibrary%20h.jpg)
+
+
